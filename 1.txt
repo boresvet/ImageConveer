@@ -1,0 +1,19 @@
+Напиши dotnet c# приложение: 
+
+namespase ImageConveer
+
+Класс ScaleClass содержит переменные Time, length, speed, higth, LaneNumber
+
+Класс ScalesCircularBuffer содержит в себе массив элементов класса ScaleClass, и является thread-safe fi-fo circular buffer
+
+Класс ImageClass содержит переменные Time, image, speed, LaneNumber
+
+ImagesCircularBuffer содержит в себе массив элементов класса ImageClass, и является thread-safe fi-fo circular buffer
+
+InputScalesTread сохраняет в ScalesCircularBuffer из таблички Scales базы данных PostgresSQL все , в которых переменная image содержит null. 
+
+InputImageTread сохраняет и удаляет в ImagesCircularBuffer все ImageClass из таблички pic.Images базы данных PostgresSQL.
+
+В Main вызываются потоки InputScalesTread, SearchConveer, InputImageTread
+
+Поток SeachConveer ищет единственное соответствие для каждого объекта ScalesCircularBuffer в ImagesCircularBuffer по совпадению номера полосы LaneNumber, а так же по попаданию значения Time записи в ScalesCircularBuffer в область вокруг параметра Time в ImagesCircularBuffer. Проверка попадания параметра Time элемента из ScalesCircularBuffer в область вокруг параметра Time в ImagesCircularBuffer означает, что время Time больше чем MinTime, и меньше чем MaxTime. Нижняя граница MinTime области вычисляется как Time + (ScalesLength/Speed) - inaccuracy. Верхняя граница MaxTime области вычисляется как Time + (ScalesLength/Speed) + inaccuracy. Переменная ScalesLength и переменная inaccuracy берутся из ScalesConfig.json, переменная Speed берётся из переменной Speed класса ScaleClass из ScalesCircularBuffer.
